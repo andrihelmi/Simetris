@@ -74,7 +74,7 @@ button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
     <div class="mods" role="tablist">
      <button class="mod" role="tab" id="m-stat" data-m="stat" aria-selected="true">
       <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 30h26"/><path d="M8 26V17M14 26V10M20 26v-6M26 26V6"/></svg>
-      <b>Statistika</b><span>Penelitian kuantitatif · data primer &amp; sekunder · deskriptif &amp; inferensial · hasil Excel</span></button>
+      <b>Statistika</b><span>Penelitian kuantitatif · data primer &amp; sekunder · deskriptif &amp; inferensial · hasil Excel &amp; Word</span></button>
      <button class="mod" role="tab" id="m-met" data-m="met" aria-selected="false">
       <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h15l7 7v17H6z"/><path d="M21 5v7h7M11 17h12M11 22h12M11 27h7"/></svg>
       <b>Metodologi Penelitian</b><span>Kuantitatif &amp; kualitatif · kerangka proposal dari judul · teori · referensi · alat bantu analisis kualitatif</span></button>
@@ -158,10 +158,20 @@ td.t{text-align:left;white-space:normal;min-width:120px}
 .fin .mut{color:#c8d2ec}.fin h3{font-size:19px}.fin .btn{background:#fff;color:var(--nv)}
 </style>
 <main>
+<div class="pbar">
+ <div><b>Proyek</b><span class="mut">Simpan data, isian, dan kerangka ke satu file, lalu buka lagi kapan saja.</span></div>
+ <div class="row"><button class="btn gh" id="pSave" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Simpan proyek</button><label class="btn gh" id="pOpenL"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>Buka proyek<input type="file" id="pOpen" accept=".simetris,.json" hidden></label><button class="btn nv" id="gOpen" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>Panduan &amp; contoh data</button></div>
+ <span class="mut" id="pMsg2"></span>
+</div>
+<dialog id="guide" aria-labelledby="gTitle">
+ <div class="gh0"><h2 id="gTitle">Panduan SiMETRIS</h2><div class="row"><button class="btn gh" id="gDoc" type="button">Unduh panduan (Word)</button><button class="btn nv" id="gClose" type="button" aria-label="Tutup panduan">Tutup</button></div></div>
+ <div class="gtry"><b>Coba dengan contoh data</b><div class="row"><button class="btn gh" data-try="pri" type="button">Data primer (kuesioner)</button><button class="btn gh" data-try="sek" type="button">Data sekunder (panel)</button><button class="btn gh" data-try="kual" type="button">Transkrip kualitatif</button><button class="btn gh" data-try="met" type="button">Kerangka proposal</button></div></div>
+ <div id="gBody"></div>
+</dialog>
 <!-- ================= STATISTIKA ================= -->
 <section id="p-stat" style="--ac:var(--st)">
  <div class="band">
-  <div><h2>Statistika</h2><p>Untuk penelitian kuantitatif. Pilih jenis data, lalu ikuti tahapan dari atas ke bawah. Setiap tahap dapat diproses dan diunduh sendiri, atau unduh seluruh hasil dalam satu file Excel di akhir.</p></div>
+  <div><h2>Statistika</h2><p>Untuk penelitian kuantitatif. Pilih jenis data, lalu ikuti tahapan dari atas ke bawah. Setiap tahap dapat diproses dan diunduh sendiri, atau unduh seluruh hasil dalam satu file Excel atau Word di akhir.</p></div>
 
  </div>
  <div class="body">
@@ -184,14 +194,14 @@ td.t{text-align:left;white-space:normal;min-width:120px}
    <div class="opt-area"><div class="grid2">
     <label class="f">Taraf signifikansi (r tabel)<select id="vrA"><option value="0.05">5% (0,05)</option><option value="0.01">1% (0,01)</option></select></label>
     <label class="f">Batas Cronbach's Alpha<select id="vrC"><option value="0.6">0,60</option><option value="0.7">0,70</option></select></label></div><label class="useint"><input type="checkbox" id="vrEfa"> Sertakan analisis faktor (KMO, Bartlett, dan loading faktor) sebagai uji validitas konstruk</label><p class="mut" id="vrG"></p></div>
-   <div class="act"><button class="btn run" data-run="vr">Proses uji instrumen</button><button class="btn gh dl1" data-dl="vr" hidden>Unduh tahap ini</button><span class="mut msg"></span></div>
+   <div class="act"><button class="btn run" data-run="vr">Proses uji instrumen</button><button class="btn gh dl1" data-dl="vr" hidden>Unduh Excel</button><button class="btn gh dw" data-dw="vr">Unduh Word</button><span class="mut msg"></span></div>
    <div class="res out"></div>
   </div>
 
   <div class="st lock" id="s-desk" data-step="desk">
    <div class="sh"><span class="num">5</span><div><h3>Statistik deskriptif</h3><p class="mut" id="deskInfo"></p></div></div>
    <div class="opt-area"><div class="grp" id="dsBox"><b>Variabel</b><div class="chips" id="dsCols"></div></div><p class="mut" id="dpG"></p></div>
-   <div class="act"><button class="btn run" data-run="desk">Proses statistik deskriptif</button><button class="btn gh dl1" data-dl="desk" hidden>Unduh tahap ini</button><span class="mut msg"></span></div>
+   <div class="act"><button class="btn run" data-run="desk">Proses statistik deskriptif</button><button class="btn gh dl1" data-dl="desk" hidden>Unduh Excel</button><button class="btn gh dw" data-dw="desk">Unduh Word</button><span class="mut msg"></span></div>
    <div class="res out"></div>
   </div>
 
@@ -201,7 +211,7 @@ td.t{text-align:left;white-space:normal;min-width:120px}
     <div class="grp"><b>Butir yang dikonversi</b><div class="chips" id="msiCols"></div></div>
     <div class="grid2" style="margin-top:12px"><label class="f">Cara penskalaan<select id="msiMode"><option value="item">Per butir (umum dipakai)</option><option value="all">Gabungan seluruh butir terpilih</option></select></label></div>
    </div>
-   <div class="act"><button class="btn run" data-run="msi">Proses konversi</button><button class="btn gh dl1" data-dl="msi" hidden>Unduh tahap ini</button><span class="mut msg"></span></div>
+   <div class="act"><button class="btn run" data-run="msi">Proses konversi</button><button class="btn gh dl1" data-dl="msi" hidden>Unduh Excel</button><button class="btn gh dw" data-dw="msi">Unduh Word</button><span class="mut msg"></span></div>
    <label class="useint" id="useIntL" hidden><input type="checkbox" id="useInt" checked> Gunakan data interval hasil MSI untuk tahap-tahap berikutnya</label>
    <div class="res out"></div>
   </div>
@@ -215,7 +225,7 @@ td.t{text-align:left;white-space:normal;min-width:120px}
     <label class="f">Komponen deterministik<select id="stReg"><option value="c">Konstanta (intercept)</option><option value="ct">Konstanta dan tren</option></select></label>
     <label class="f">Panjang lag<select id="stLag"><option value="0">0 (disarankan untuk periode pendek)</option><option value="1">1</option><option value="2">2</option><option value="aic">Otomatis (AIC)</option></select></label></div>
     <div class="grp"><b>Variabel</b><div class="chips" id="stCols"></div></div></div>
-   <div class="act"><button class="btn run" data-run="stas">Proses uji stasioneritas</button><button class="btn gh dl1" data-dl="stas" hidden>Unduh tahap ini</button><span class="mut msg"></span></div>
+   <div class="act"><button class="btn run" data-run="stas">Proses uji stasioneritas</button><button class="btn gh dl1" data-dl="stas" hidden>Unduh Excel</button><button class="btn gh dw" data-dw="stas">Unduh Word</button><span class="mut msg"></span></div>
    <div class="res out"></div>
   </div>
   <div class="st lock" id="s-asm" data-step="asm">
@@ -225,7 +235,7 @@ td.t{text-align:left;white-space:normal;min-width:120px}
     <label class="f">Variabel terikat (Y)<select id="regY"></select></label>
     <label class="f">Taraf signifikansi<select id="regA"><option value="0.05">5% (0,05)</option><option value="0.01">1% (0,01)</option><option value="0.1">10% (0,10)</option></select></label></div>
     <div class="grp"><b>Variabel bebas (X)</b><div class="chips" id="regX"></div></div></div>
-   <div class="act"><button class="btn run" data-run="asm">Proses uji asumsi</button><button class="btn gh dl1" data-dl="asm" hidden>Unduh tahap ini</button><span class="mut msg"></span></div>
+   <div class="act"><button class="btn run" data-run="asm">Proses uji asumsi</button><button class="btn gh dl1" data-dl="asm" hidden>Unduh Excel</button><button class="btn gh dw" data-dw="asm">Unduh Word</button><span class="mut msg"></span></div>
    <div class="res out"></div>
   </div>
 
@@ -235,13 +245,13 @@ td.t{text-align:left;white-space:normal;min-width:120px}
     <div class="mgrid" id="mList"></div>
     <div id="mSet"></div>
    </div>
-   <div class="act"><button class="btn run" data-run="inf">Proses statistik inferensial</button><button class="btn gh dl1" data-dl="inf" hidden>Unduh tahap ini</button><span class="mut msg"></span></div>
+   <div class="act"><button class="btn run" data-run="inf">Proses statistik inferensial</button><button class="btn gh dl1" data-dl="inf" hidden>Unduh Excel</button><button class="btn gh dw" data-dw="inf">Unduh Word</button><span class="mut msg"></span></div>
    <div class="res out"></div>
   </div>
 
   <div class="fin">
    <div><h3>Unduh seluruh hasil</h3><p class="mut" id="finMsg">Semua tahap yang sudah diproses digabung dalam satu file Excel, satu sheet untuk setiap uji. Angka tersimpan sebagai angka sehingga tampil dengan koma atau titik sesuai pengaturan Excel masing-masing.</p></div>
-   <button class="btn nv" id="dlAll" disabled>Unduh semua (Excel)</button>
+   <div class="row"><button class="btn nv" id="dlAll" disabled>Unduh semua (Excel)</button><button class="btn nv" id="dlAllW" disabled>Unduh semua (Word)</button></div>
   </div>
  </div>
 </section>
@@ -280,7 +290,7 @@ td.t{text-align:left;white-space:normal;min-width:120px}
    <div class="row" style="margin-top:16px"><button class="btn" id="susun">Susun kerangka</button><span class="mut" id="sMsg"></span></div>
   </div>
   <div class="blk" id="mres" hidden>
-   <div class="row" style="justify-content:space-between"><h3><span class="num">3</span>Kerangka proposal</h3><div class="row"><button class="btn gh" id="cpy">Salin semua</button><button class="btn nv" id="mdl">Unduh semua (Excel)</button></div></div>
+   <div class="row" style="justify-content:space-between"><h3><span class="num">3</span>Kerangka proposal</h3><div class="row"><button class="btn gh" id="cpy">Salin semua</button><button class="btn nv" id="mdl">Unduh semua (Excel)</button><button class="btn nv" id="mdw">Unduh semua (Word)</button></div></div>
    <div class="warn">Setiap bagian tampil dalam kotak tersendiri dan dapat disalin atau diunduh. Kerangka ini berupa arahan penulisan, bukan naskah jadi. Artikel bertanda <b>Terverifikasi</b> tercatat di OpenAlex/Crossref; baca artikelnya sebelum dikutip.</div>
    <nav class="rail" id="secNav"></nav>
    <div id="mout"></div>
@@ -307,24 +317,24 @@ td.t{text-align:left;white-space:normal;min-width:120px}
   <div class="st lock" id="s-kw" data-qstep="kw">
    <div class="sh"><span class="num">2</span><div><h3>Frekuensi kata</h3><p class="mut">Kata dan frasa dua kata yang paling sering muncul, setelah kata umum (dan, yang, di, saya, dan sejenisnya) disaring. Membantu mengenali tema awal.</p></div></div>
    <div class="opt-area"><div class="grid2"><label class="f">Jumlah kata teratas<select id="kwTop"><option>20</option><option selected>30</option><option>50</option></select></label><label class="f">Kata yang ingin diabaikan (pisahkan dengan koma)<input type="text" id="kwStop" placeholder="Contoh: bank, cabang"></label></div></div>
-   <div class="act"><button class="btn qrun" data-run="kw">Proses frekuensi kata</button><button class="btn gh qdl1" data-dl="kw" hidden>Unduh tahap ini</button><span class="mut msg"></span></div>
+   <div class="act"><button class="btn qrun" data-run="kw">Proses frekuensi kata</button><button class="btn gh qdl1" data-dl="kw" hidden>Unduh Excel</button><button class="btn gh dw" data-dw="kw" data-q="1">Unduh Word</button><span class="mut msg"></span></div>
    <div class="res out"></div>
   </div>
   <div class="st lock" id="s-kwic" data-qstep="kwic">
    <div class="sh"><span class="num">3</span><div><h3>Kata kunci dalam konteks (KWIC)</h3><p class="mut">Menampilkan setiap kemunculan kata kunci beserta kata-kata di sekitarnya, sehingga makna penggunaannya dapat dibaca.</p></div></div>
    <div class="opt-area"><div class="grid2"><label class="f">Kata kunci (pisahkan dengan koma)<input type="text" id="kwicK" placeholder="Contoh: kendala, promosi, digital"></label><label class="f">Jumlah kata di kiri dan kanan<select id="kwicW"><option>5</option><option selected>8</option><option>12</option></select></label></div></div>
-   <div class="act"><button class="btn qrun" data-run="kwic">Tampilkan konteks</button><button class="btn gh qdl1" data-dl="kwic" hidden>Unduh tahap ini</button><span class="mut msg"></span></div>
+   <div class="act"><button class="btn qrun" data-run="kwic">Tampilkan konteks</button><button class="btn gh qdl1" data-dl="kwic" hidden>Unduh Excel</button><button class="btn gh dw" data-dw="kwic" data-q="1">Unduh Word</button><span class="mut msg"></span></div>
    <div class="res out"></div>
   </div>
   <div class="st lock" id="s-code" data-qstep="code">
    <div class="sh"><span class="num">4</span><div><h3>Koding dan matriks triangulasi</h3><p class="mut">Tulis satu kode per baris dengan format <b>Kode: kata kunci 1, kata kunci 2</b>. Sistem menandai kalimat yang memuat kata kunci, menyusun kutipan per kode, dan matriks kemunculan kode di setiap sumber.</p></div></div>
    <div class="opt-area"><textarea id="codeDef" style="min-height:110px" placeholder="Strategi promosi: promosi, iklan, media sosial, instagram&#10;Kendala: kendala, hambatan, kesulitan, masalah&#10;Upaya: upaya, solusi, mengatasi"></textarea></div>
-   <div class="act"><button class="btn qrun" data-run="code">Proses koding</button><button class="btn gh qdl1" data-dl="code" hidden>Unduh tahap ini</button><span class="mut msg"></span></div>
+   <div class="act"><button class="btn qrun" data-run="code">Proses koding</button><button class="btn gh qdl1" data-dl="code" hidden>Unduh Excel</button><button class="btn gh dw" data-dw="code" data-q="1">Unduh Word</button><span class="mut msg"></span></div>
    <div class="res out"></div>
   </div>
    <div class="fin">
     <div><h3>Unduh seluruh hasil analisis kualitatif</h3><p class="mut" id="qfinMsg">Semua tahap yang sudah diproses digabung dalam satu file Excel.</p></div>
-    <button class="btn nv" id="qdlAll" disabled>Unduh semua (Excel)</button>
+    <div class="row"><button class="btn nv" id="qdlAll" disabled>Unduh semua (Excel)</button><button class="btn nv" id="qdlAllW" disabled>Unduh semua (Word)</button></div>
    </div>
   </div>
  </div>
@@ -423,6 +433,17 @@ footer{background:#0a1a42}
 .kop .plogo{width:78px}
 @media(max-width:820px){.kop .logo{font-size:30px !important}.kop .logo svg{width:54px;height:54px}.kop .logo small{font-size:13.5px}.kop .dev b{font-size:18px}.kop .plogo{width:54px}}
 @media(max-width:460px){.kop .logo{font-size:26px !important}.kop .logo svg{width:48px;height:48px}.kop .logo small{font-size:12.5px}}
+</style>
+<style>details.notes{margin-top:14px;border-radius:14px;padding:10px 14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--ln)}details.notes summary{cursor:pointer;font-weight:700;color:var(--ac)}</style>
+<style>.dl1[hidden]+.dw,.qdl1[hidden]+.dw{display:none}</style>
+<style>
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--pn);border-radius:18px;padding:14px 18px;margin-bottom:18px;box-shadow:var(--sh,0 1px 3px rgba(0,0,0,.08))}
+.pbar>div:first-child{display:grid;gap:2px}.pbar .btn{display:inline-flex;align-items:center;gap:8px}#pMsg2:empty{display:none}#pMsg2{flex-basis:100%}
+#guide{max-width:min(980px,96vw);width:100%;max-height:90vh;border:0;border-radius:22px;padding:0;background:var(--pn);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+#guide::backdrop{background:rgba(6,13,34,.6)}
+#guide .gh0{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 22px;background:#ffc83d;color:#0b1f4b}
+#guide .gh0 h2{font-size:22px}#guide .gtry{margin:16px 22px 0;padding:14px;border-radius:14px;background:var(--soft);display:grid;gap:8px}
+#gBody{padding:6px 22px 22px}#gBody h2{font-size:19px;margin:20px 0 8px;color:var(--ac,#0a84c6)}#gBody h3{font-size:16px;margin:14px 0 6px}#gBody p{line-height:1.6}
 </style>
 <style>footer{background:var(--nv);color:#c8d2ec;padding:20px 16px;font-size:14px}</style>
 <footer><div class="wrap">SiMETRIS · Sistem Metodologi Riset dan Statistika Terintegrasi · Dikembangkan oleh Andri Helmi Munawar, Dosen Perbankan dan Keuangan FEB Universitas Siliwangi. Data statistik diolah di perangkat pengguna dan tidak dikirim ke server.</div></footer>
@@ -770,7 +791,20 @@ const S2 = (() => {
     // f²
     const f2 = Array.from({ length: J }, () => Array(J).fill(null));
     for (let j = 0; j < J; j++) { const pred = []; for (let i = 0; i < J; i++) if (P[j][i]) pred.push(i); pred.forEach(i => { const rest = pred.filter(x => x !== i), r2x = rest.length ? ols(res.Y[j], rest.map(x => res.Y[x])).R2 : 0; f2[j][i] = (res.R2[j] - r2x) / (1 - res.R2[j]); }); }
-    // Q² sederhana tidak dihitung; bootstrap
+    // SRMR model saturated (model komposit): korelasi tersirat antarblok = loading_i x r(LV_a, LV_b) x loading_j; dalam blok = korelasi empiris
+    const allX = blocks.flatMap((b, j) => b.map((c, k) => ({ c, j, k }))); let ssr = 0;
+    for (let p = 0; p < allX.length; p++) for (let q = p + 1; q < allX.length; q++) { const a = allX[p], b = allX[q], so = cor(a.c, b.c), si = a.j === b.j ? so : res.L[a.j][a.k] * lvR[a.j][b.j] * res.L[b.j][b.k]; ssr += (so - si) ** 2; }
+    const pX = allX.length, srmr = Math.sqrt(2 * ssr / (pX * (pX + 1)));
+    // Q² Stone-Geisser (blindfolding, jarak penghilangan D = 7, cross-validated redundancy)
+    const D = 7, q2 = Array(J).fill(null);
+    for (let j = 0; j < J; j++) { if (res.R2[j] == null) continue; const K = blocks[j].length; let E = 0, O = 0;
+      for (let d = 0; d < D; d++) {
+        const om = [], bb = blocks.map((b, jj) => b.map((c, k) => { if (jj !== j) return c; const v = [...c]; for (let i = 0; i < n; i++) if ((i * K + k) % D === d) { v[i] = 0; om.push([i, k]); } return stdz(v); }));
+        if (!om.length) continue; let o; try { o = plsCore(bb, P, res.W); } catch (e) { continue; }
+        om.forEach(([i, k]) => { let yh = 0; for (let m = 0; m < J; m++) if (P[j][m]) yh += o.B[j][m] * o.Y[m][i]; const x = blocks[j][k][i], xh = o.L[j][k] * yh; E += (x - xh) ** 2; O += x * x; });
+      }
+      q2[j] = O ? 1 - E / O : null; }
+    // bootstrap
     let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     const bs = { B: [], T: [], L: [] };
     for (let r = 0; r < boot; r++) {
@@ -785,7 +819,7 @@ const S2 = (() => {
     for (let j = 0; j < J; j++) for (let i = 0; i < J; i++) { const v = res.T[j][i] - res.B[j][i]; if (i !== j && Math.abs(v) > 1e-12) ind.push({ from: i, to: j, ...test(v, { k: 'T', f: m => 0 }) }); }
     ind.forEach(o => { const vals = bs.T.map((m, q) => m[o.to][o.from] - bs.B[q][o.to][o.from]), se = sdOf(vals); o.mean = mean(vals); o.se = se; o.t = o.orig / se; o.sig = pt2(o.t, Bn - 1); });
     blocks.forEach((b, j) => b.forEach((_, k) => loads.push({ lv: j, k, ...test(res.L[j][k], { k: 'L', f: m => m[j][k] }) })));
-    return { ...res, ave, cr, alpha, lvR, htmt, cross, f2, paths, ind, loads, boot: Bn, n, groups };
+    return { ...res, ave, cr, alpha, lvR, htmt, cross, f2, srmr, q2, paths, ind, loads, boot: Bn, n, groups };
   }
 
   // ---- uji stasioneritas: Augmented Dickey-Fuller (MacKinnon 1994 p-value, 2010 nilai kritis) ----
@@ -1167,8 +1201,50 @@ async function saveReport(rep, name, msgEl) {
   }
   const buf = await wb.xlsx.writeBuffer(); download(new Blob([buf], { type: XT }), name, msgEl);
 }
+// ---------- unduhan Word (.docx) ----------
+const DT = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const loadJs = (src, err) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(err)); document.head.appendChild(s); });
+const unEnt = s => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+async function saveDocx(rep, name, msgEl, title) {
+  try {
+    if (msgEl) msgEl.textContent = 'Menyiapkan file Word…';
+    if (!window.docx) await loadJs('https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js', 'Pustaka Word tidak dapat dimuat. Periksa koneksi internet lalu coba lagi.');
+    const X = window.docx, F = 'Times New Roman', seen = new Set();
+    const runs = (html, o = {}) => { const out = []; String(html).split(/<br\s*\/?>/i).forEach((line, li) => { let fl = true; line.split(/(<b>.*?<\/b>)/i).forEach(part => { if (!part) return; const bo = /^<b>/i.test(part), t = unEnt(part.replace(/<[^>]+>/g, '')); if (!t) return; out.push(new X.TextRun({ text: t, bold: bo || o.bold, italics: o.italics, size: o.size || 24, font: F, color: o.color, break: li > 0 && fl ? 1 : undefined })); fl = false; }); }); return out; };
+    const para = (html, o = {}) => new X.Paragraph({ children: runs(html, o), spacing: { after: 120, line: o.line || 300 }, alignment: o.center ? X.AlignmentType.CENTER : o.just ? X.AlignmentType.JUSTIFIED : undefined, heading: o.heading });
+    const cellTxt = (v, d) => typeof v === 'number' ? fmt(v, d) : unEnt(String(v ?? '').replace(/<[^>]+>/g, ''));
+    const table = (b, wide) => {
+      const sz = b.head.length > 7 ? 16 : 18, bd = { style: X.BorderStyle.SINGLE, size: 4, color: '9AA6C4' }, borders = { top: bd, bottom: bd, left: bd, right: bd };
+      const hdr = new X.TableRow({ tableHeader: true, children: b.head.map(t => new X.TableCell({ shading: { fill: '0B1F4B', type: X.ShadingType.CLEAR, color: 'auto' }, borders, children: [new X.Paragraph({ children: [new X.TextRun({ text: String(t), bold: true, color: 'FFFFFF', size: sz, font: F })], alignment: X.AlignmentType.CENTER })] })) });
+      const body = b.rows.map(r => new X.TableRow({ children: r.map((v, j) => { const d = Array.isArray(b.dec) ? b.dec[j] : (b.dec ?? 3), s = cellTxt(v, d), link = /^https:\/\/\S+$/.test(s);
+        const kids = link ? [new X.ExternalHyperlink({ link: s, children: [new X.TextRun({ text: s.includes('scimagojr') ? 'Cek di SCImago' : s.includes('doi.org') ? 'Buka artikel' : 'Buka tautan', style: 'Hyperlink', size: sz, font: F })] })] : [new X.TextRun({ text: s, size: sz, font: F })];
+        return new X.TableCell({ borders, children: [new X.Paragraph({ children: kids, alignment: typeof v === 'number' ? X.AlignmentType.CENTER : X.AlignmentType.LEFT })] }); }) }));
+      return new X.Table({ rows: [hdr, ...body], width: { size: 100, type: X.WidthType.PERCENTAGE } });
+    };
+    const groups = []; let cur = null;
+    for (const sh of rep) { const land = sh.blocks.some(b => b.head && b.head.length > 6); if (!cur || cur.land !== land) { cur = { land, kids: [] }; groups.push(cur); } cur.sh = cur.sh || []; cur.sh.push(sh); }
+    let first = true;
+    for (const g of groups) {
+      const pageW = g.land ? 900 : 600;
+      if (first && title) { g.kids.push(para(`<b>${esc(title)}</b>`, { center: true, size: 28 }), para(`Disusun dengan SiMETRIS · ${today()}`, { center: true, size: 20, color: '56607E' })); first = false; }
+      for (const sh of g.sh) {
+        g.kids.push(new X.Paragraph({ children: [new X.TextRun({ text: sh.title || sh.name, bold: true, size: 26, font: F, color: '0B1F4B' })], spacing: { before: 240, after: 120 }, heading: X.HeadingLevel.HEADING_1 }));
+        for (const b of sh.blocks) {
+          if (b.svg) { const bw = b.pw || CH_W, bh = b.ph || CH_H, sc = Math.min(1, pageW / bw), png = await svgToPng(b.svg, bw, bh), data = Uint8Array.from(atob(png.split(',')[1]), c => c.charCodeAt(0));
+            if (b.cap) g.kids.push(para(`<b>${esc(b.cap)}</b>`)); g.kids.push(new X.Paragraph({ alignment: X.AlignmentType.CENTER, children: [new X.ImageRun({ data, transformation: { width: Math.round(bw * sc), height: Math.round(bh * sc) } })] })); }
+          else if (b.h) g.kids.push(new X.Paragraph({ children: [new X.TextRun({ text: b.h, bold: true, size: 24, font: F })], spacing: { before: 160, after: 80 }, heading: X.HeadingLevel.HEADING_2 }));
+          else if (b.p) { if (seen.has(b.p)) continue; if (/^<b>Judul:/.test(b.p)) seen.add(b.p); g.kids.push(para(b.p, { just: !/<br/i.test(b.p) })); }
+          else if (b.head) { if (b.cap) g.kids.push(para(`<b>${esc(b.cap)}</b>`, { size: 22 })); g.kids.push(table(b), para('', { size: 12 })); }
+        }
+      }
+    }
+    const doc = new X.Document({ creator: 'SiMETRIS', title: title || 'SiMETRIS', styles: { default: { document: { run: { font: F, size: 24 } } } },
+      sections: groups.map(g => ({ properties: { page: { size: { orientation: g.land ? X.PageOrientation.LANDSCAPE : X.PageOrientation.PORTRAIT }, margin: { top: 1440, bottom: 1440, left: 1700, right: 1440 } } }, children: g.kids })) });
+    const blob = await X.Packer.toBlob(doc); download(new Blob([blob], { type: DT }), name, msgEl);
+  } catch (e) { if (msgEl) msgEl.textContent = e.message || 'File Word gagal dibuat.'; }
+}
 function renderReport(rep) {
-  return rep.map(sh => `<h2>${esc(sh.title || sh.name)}</h2>` + sh.blocks.map(b => {
+  return rep.map(sh => (sh.collapse ? `<details class="notes"><summary>${esc(sh.title || sh.name)}</summary>` : `<h2>${esc(sh.title || sh.name)}</h2>`) + sh.blocks.map(b => {
     if (b.h) return `<h3>${esc(b.h)}</h3>`;
     if (b.p) return `<p>${b.p}</p>`;
     if (b.svg) { const i = CHARTS.push({ svg: b.svg, name: b.name || 'grafik', w: b.pw, h: b.ph }) - 1; return `${b.cap ? `<h3>${esc(b.cap)}</h3>` : ''}<div class="chart${b.big ? ' big' : ''}">${b.svg}</div><div class="row" style="margin:4px 0 12px"><button class="btn gh sm" data-chart="${i}">Unduh grafik (PNG)</button><span class="mut"></span></div>`; }
@@ -1180,7 +1256,7 @@ function renderReport(rep) {
       if (/^https:\/\/\S+$/.test(s)) return `<td class="t"><a href="${esc(s)}" target="_blank" rel="noopener">${s.includes('scimagojr') ? 'Cek di SCImago' : s.includes('doi.org') ? 'Buka artikel' : 'Buka tautan'}</a></td>`;
       return `<td class="${cl}">${esc(s)}</td>`;
     }).join('')}</tr>`).join('')}</tbody></table></div>` + (b.preview && b.rows.length > b.preview ? `<p class="mut">Ditampilkan ${b.preview} dari ${b.rows.length} baris. Data lengkap ada di file Excel.</p>` : '');
-  }).join('')).join('');
+  }).join('') + (sh.collapse ? '</details>' : '')).join('');
 }
 
 // ---------- jenis data & tahapan ----------
@@ -1198,7 +1274,7 @@ function rail() {
   $('#rail').innerHTML = ids.map((s, i) => `<a href="#s-${s}" class="${(s === 'up' ? D : REPS[s]) ? 'done' : ''}" data-s="${s}"><span>${i + 1}</span>${SNAME[s]}</a>`).join('');
   $$('#rail a').forEach(a => a.onclick = e => { e.preventDefault(); $('#s-' + a.dataset.s).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   ids.forEach((s, i) => { const n = $(`#s-${s} .num`); if (n) n.textContent = i + 1; });
-  $('#dlAll').disabled = !Object.keys(REPS).length;
+  $('#dlAll').disabled = $('#dlAllW').disabled = !Object.keys(REPS).length;
 }
 function lockSteps() {
   $$('#p-stat .st[data-step]').forEach(st => {
@@ -1281,7 +1357,7 @@ async function loadFile(f) {
       cols[h] = vals.map(v => Number.isNaN(v) ? null : v);
     });
     const names = Object.keys(cols); if (!names.length) throw new Error('Tidak ada kolom angka yang terbaca.');
-    DEC = dec; D = { head: names, allHead: head, cols, raw, n: body.length, dec, fname: f.name.replace(/\.[^.]+$/, '') };
+    DEC = dec; D = { aoa: [head, ...body], head: names, allHead: head, cols, raw, n: body.length, dec, fname: f.name.replace(/\.[^.]+$/, '') };
     const miss = names.reduce((s, h) => s + cols[h].filter(v => v == null).length, 0);
     $('#dinfo').innerHTML = `<div class="info"><div><b>${body.length}</b>${MODE === 'pri' ? 'responden' : 'pengamatan'}</div><div><b>${names.length}</b>kolom angka</div><div><b>${dec === ',' ? 'Koma' : 'Titik'}</b>pemisah desimal ${strNum ? 'terdeteksi' : '(angka asli Excel)'}</div></div>
     <div class="row"><label class="f" style="max-width:260px">Pemisah desimal<select id="decSel"><option value="auto">Otomatis</option><option value=",">Koma (3,25)</option><option value=".">Titik (3.25)</option></select></label></div>
@@ -1610,11 +1686,14 @@ function doPLS() {
       { cap: 'Cross loadings', head: ['Indikator', ...cons], rows: cross }] },
     { name: 'PLS Inner Model', title: 'SEM-PLS: evaluasi model struktural (inner model)', blocks: [
       { cap: 'Koefisien determinasi', head: ['Konstruk endogen', 'R Square', 'R Square adjusted', 'Kategori'], rows: endo },
+      { cap: 'Kecocokan model (model fit)', head: ['Ukuran', 'Nilai', 'Kriteria', 'Keterangan'], rows: [['SRMR (model saturated)', r.srmr, '< 0,08 (atau < 0,10 masih dapat diterima)', r.srmr < 0.08 ? 'Model fit' : r.srmr < 0.10 ? 'Dapat diterima' : 'Kurang fit']] },
+      { cap: 'Relevansi prediktif (Q² Stone-Geisser, blindfolding D = 7)', head: ['Konstruk endogen', 'R Square', 'Q²', 'Keterangan'], rows: cons.map((cn, j) => [cn, j]).filter(([, j]) => r.q2[j] != null).map(([cn, j]) => [cn, r.R2[j], r.q2[j], r.q2[j] > 0.35 ? 'Relevansi prediktif besar' : r.q2[j] > 0.15 ? 'Relevansi prediktif sedang' : r.q2[j] > 0 ? 'Relevansi prediktif kecil' : 'Tidak memiliki relevansi prediktif']) },
+      { p: `Q² > 0 menunjukkan model memiliki relevansi prediktif (0,02 kecil, 0,15 sedang, 0,35 besar). Q² dihitung dengan prosedur blindfolding cross-validated redundancy. Sebagian penelitian di Indonesia juga melaporkan Q² model secara keseluruhan dengan rumus Q² = 1 − (1 − R₁²)(1 − R₂²)…; untuk model ini nilainya ${fmt(1 - r.R2.filter(v => v != null).reduce((a, v) => a * (1 - v), 1))}.` },
       ...(ivif.length ? [{ cap: 'Kolinearitas antarkonstruk (inner VIF)', head: ['Jalur', 'VIF', 'Keterangan'], rows: ivif }] : []),
       { cap: 'Koefisien jalur dan pengujian hipotesis (bootstrapping)', head: ['Hipotesis', 'Jalur', 'Koefisien', 'Rata-rata sampel', 'SE', 't statistik', 'P value', 'f²', 'Effect size', 'Keputusan'], rows: paths },
       ...r.paths.map((p, i) => ({ p: `H${i + 1}: ${esc(cons[p.from])} berpengaruh ${p.orig >= 0 ? 'positif' : 'negatif'} terhadap ${esc(cons[p.to])} dengan koefisien ${fmt(p.orig)}, t = ${fmt(p.t)}, P = ${fmt(p.sig)}; hipotesis <b>${p.sig < 0.05 ? 'diterima' : 'ditolak'}</b>.` })),
       ...(ind.length ? [{ cap: 'Pengaruh tidak langsung total (mediasi)', head: ['Jalur', 'Koefisien', 'Rata-rata sampel', 'SE', 't statistik', 'P value', 'Keterangan'], rows: ind }] : []),
-      { p: 'Kriteria R²: 0,75 kuat, 0,50 moderat, 0,25 lemah. Effect size f²: 0,02 kecil, 0,15 sedang, 0,35 besar. VIF < 5 menunjukkan tidak ada masalah kolinearitas. Hipotesis diterima bila P value < 0,05 (t > 1,96). Ukuran kecocokan model SRMR dan relevansi prediktif Q² belum dihitung di SiMETRIS; bila diminta penguji, gunakan SmartPLS.' }] }];
+      { p: 'Kriteria R²: 0,75 kuat, 0,50 moderat, 0,25 lemah. Effect size f²: 0,02 kecil, 0,15 sedang, 0,35 besar. VIF < 5 menunjukkan tidak ada masalah kolinearitas. Hipotesis diterima bila P value < 0,05 (t > 1,96). SRMR dihitung pada model saturated berbasis model komposit; nilainya dapat sedikit berbeda dari SmartPLS karena perbedaan pengaturan perangkat lunak.' }] }];
 }
 function doPanel() {
   const mo = model(), idc = $('#pnId').value, V = varMap(false), keepIx = [];
@@ -1773,7 +1852,7 @@ function qRail() {
   const ids = ['qup', ...QSTEPS], nm = { qup: 'Unggah data', ...SNAME };
   $('#qrail').innerHTML = ids.map((s, i) => `<a href="#s-${s}" class="${(s === 'qup' ? Q : QREPS[s]) ? 'done' : ''}" data-s="${s}"><span>${i + 1}</span>${nm[s]}</a>`).join('');
   $$('#qrail a').forEach(a => a.onclick = e => { e.preventDefault(); $('#s-' + a.dataset.s).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  $('#qdlAll').disabled = !Object.keys(QREPS).length;
+  $('#qdlAll').disabled = $('#qdlAllW').disabled = !Object.keys(QREPS).length;
 }
 function qLock() {
   $$('.st[data-qstep]').forEach(st => { st.classList.toggle('lock', !Q); st.querySelectorAll('button,select,input,textarea').forEach(el => el.disabled = !Q); const m = st.querySelector('.msg'); if (m && !Q) m.textContent = 'Unggah data terlebih dahulu.'; });
@@ -1867,6 +1946,77 @@ function doCode() {
     { cap: 'Kutipan per kode', head: ['Kode', 'Sumber', 'Kutipan'], rows: quotes.slice(0, 800), preview: 40 },
     { p: 'Penandaan otomatis berbasis kata kunci hanya membantu menemukan bagian teks yang relevan. Baca setiap kutipan, buang yang tidak sesuai, lalu kelompokkan kode menjadi tema (kondensasi data, penyajian data, dan penarikan kesimpulan menurut Miles, Huberman, dan Saldaña). Matriks kode × sumber dapat dipakai sebagai bahan triangulasi sumber.' }] }];
 }
+// ---------- catatan metode dan rujukan ----------
+const REFS = {
+  ghozali: 'Ghozali, I. (2018). Aplikasi analisis multivariate dengan program IBM SPSS 25 (Edisi 9). Badan Penerbit Universitas Diponegoro.',
+  sugiyono: 'Sugiyono. (2019). Metode penelitian kuantitatif, kualitatif, dan R&D. Alfabeta.',
+  rasyid: 'Al-Rasyid, H. (1994). Teknik penarikan sampel dan penyusunan skala. Program Pascasarjana Universitas Padjadjaran.',
+  cronbach: 'Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. Psychometrika, 16(3), 297–334.',
+  kaiser: 'Kaiser, H. F. (1974). An index of factorial simplicity. Psychometrika, 39(1), 31–36.',
+  hairmv: 'Hair, J. F., Black, W. C., Babin, B. J., & Anderson, R. E. (2019). Multivariate data analysis (8th ed.). Cengage Learning.',
+  df: 'Dickey, D. A., & Fuller, W. A. (1979). Distribution of the estimators for autoregressive time series with a unit root. Journal of the American Statistical Association, 74(366), 427–431.',
+  mack: 'MacKinnon, J. G. (2010). Critical values for cointegration tests (Queen\'s Economics Department Working Paper No. 1227). Queen\'s University.',
+  widarjono: 'Widarjono, A. (2018). Ekonometrika: Pengantar dan aplikasinya disertai panduan EViews (Edisi 5). UPP STIM YKPN.',
+  sw: 'Shapiro, S. S., & Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). Biometrika, 52(3–4), 591–611.',
+  ramsey: 'Ramsey, J. B. (1969). Tests for specification errors in classical linear least-squares regression analysis. Journal of the Royal Statistical Society: Series B, 31(2), 350–371.',
+  bp: 'Breusch, T. S., & Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. Econometrica, 47(5), 1287–1294.',
+  glejser: 'Glejser, H. (1969). A new test for heteroskedasticity. Journal of the American Statistical Association, 64(325), 316–323.',
+  dw: 'Durbin, J., & Watson, G. S. (1951). Testing for serial correlation in least squares regression II. Biometrika, 38(1–2), 159–177.',
+  gujarati: 'Gujarati, D. N., & Porter, D. C. (2009). Basic econometrics (5th ed.). McGraw-Hill.',
+  bk: 'Baron, R. M., & Kenny, D. A. (1986). The moderator–mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182.',
+  sobel: 'Sobel, M. E. (1982). Asymptotic confidence intervals for indirect effects in structural equation models. Sociological Methodology, 13, 290–312.',
+  hairpls: 'Hair, J. F., Hult, G. T. M., Ringle, C. M., & Sarstedt, M. (2022). A primer on partial least squares structural equation modeling (PLS-SEM) (3rd ed.). SAGE.',
+  htmt: 'Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135.',
+  hhr: 'Henseler, J., Hubona, G., & Ray, P. A. (2016). Using PLS path modeling in new technology research: Updated guidelines. Industrial Management & Data Systems, 116(1), 2–20.',
+  baltagi: 'Baltagi, B. H. (2021). Econometric analysis of panel data (6th ed.). Springer.',
+  hosmer: 'Hosmer, D. W., Lemeshow, S., & Sturdivant, R. X. (2013). Applied logistic regression (3rd ed.). Wiley.',
+  field: 'Field, A. (2018). Discovering statistics using IBM SPSS statistics (5th ed.). SAGE.',
+  mhs: 'Miles, M. B., Huberman, A. M., & Saldaña, J. (2014). Qualitative data analysis: A methods sourcebook (3rd ed.). SAGE.',
+  bc: 'Braun, V., & Clarke, V. (2006). Using thematic analysis in psychology. Qualitative Research in Psychology, 3(2), 77–101.',
+  lg: 'Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE.'
+};
+const NOTE = {
+  msi: [["Method of Successive Interval (MSI)", "Proporsi kumulatif tiap kategori jawaban diubah menjadi nilai z; scale value SV = (densitas batas bawah − densitas batas atas) / (proporsi kumulatif atas − bawah); nilai interval = SV − SVmin + 1", "Tidak ada keputusan uji; hasilnya data berskala interval", "Al-Rasyid (1994)", ['rasyid']]],
+  vr: [["Uji validitas (korelasi butir-total)", "r = [nΣXY − ΣXΣY] / √{[nΣX² − (ΣX)²][nΣY² − (ΣY)²]}, X = skor butir, Y = skor total variabel", "Valid bila r hitung positif dan lebih besar dari r tabel (df = n − 2)", "Sugiyono (2019); Ghozali (2018)", ['sugiyono', 'ghozali']],
+    ["Uji reliabilitas Cronbach's Alpha", "α = [k / (k − 1)] × [1 − Σσ²butir / σ²total]", "Reliabel bila α ≥ 0,60 (atau 0,70 sesuai pilihan)", "Cronbach (1951); Ghozali (2018)", ['cronbach', 'ghozali']]],
+  efa: [["Analisis faktor (validitas konstruk)", "KMO = Σr² / (Σr² + Σr²parsial); Bartlett χ² = −[(n − 1) − (2p + 5)/6] ln|R|; ekstraksi komponen utama, rotasi varimax", "KMO ≥ 0,50; Bartlett Sig. < 0,05; loading faktor ≥ 0,50", "Kaiser (1974); Hair et al. (2019)", ['kaiser', 'hairmv']]],
+  desk_pri: [["Statistik deskriptif data primer", "Rata-rata = Σx / n; TCR = rata-rata skor / skor maksimum × 100%; panjang interval kategori = (skor maksimum − skor minimum) / jumlah kategori", "Kategori ditentukan oleh interval kelas", "Sugiyono (2019)", ['sugiyono']]],
+  desk_sek: [["Statistik deskriptif", "Rata-rata, median, minimum, maksimum, simpangan baku s = √[Σ(x − x̄)² / (n − 1)], skewness, dan kurtosis", "Gambaran umum data, tanpa keputusan uji", "Ghozali (2018)", ['ghozali']]],
+  stas: [["Uji stasioneritas Augmented Dickey-Fuller", "Δy_t = α + γy_{t−1} + Σβ_iΔy_{t−i} + ε_t; H0: γ = 0 (ada akar unit). Panel: Fisher-ADF (Maddala-Wu) dan Choi Z", "Stasioner bila Prob. < 0,05", "Dickey & Fuller (1979); MacKinnon (2010); Widarjono (2018)", ['df', 'mack', 'widarjono']]],
+  asm: [["Uji linearitas", "Deviation from linearity (data primer) atau Ramsey RESET (data sekunder)", "Linear bila Sig. deviation from linearity > 0,05 atau Sig. RESET > 0,05", "Ramsey (1969); Ghozali (2018)", ['ramsey', 'ghozali']],
+    ["Uji normalitas", "Shapiro-Wilk (W) dan Kolmogorov-Smirnov dengan koreksi Lilliefors pada residual", "Normal bila Sig. > 0,05; untuk n ≤ 50 acuan utama Shapiro-Wilk", "Shapiro & Wilk (1965); Ghozali (2018)", ['sw', 'ghozali']],
+    ["Uji multikolinearitas", "VIF = 1 / (1 − R²_j); Tolerance = 1 − R²_j", "Tidak terjadi bila VIF < 10 dan Tolerance > 0,10", "Ghozali (2018)", ['ghozali']],
+    ["Uji heteroskedastisitas", "Glejser: |e| diregresikan pada X; Breusch-Pagan (Koenker): LM = n × R² regresi e² pada X; korelasi Spearman |e| dengan X", "Tidak terjadi bila Sig. > 0,05", "Glejser (1969); Breusch & Pagan (1979); Ghozali (2018)", ['glejser', 'bp', 'ghozali']],
+    ["Uji autokorelasi", "DW = Σ(e_t − e_{t−1})² / Σe_t²; Run test pada residual", "Tidak terjadi bila dU < DW < 4 − dU, atau Sig. Run test > 0,05", "Durbin & Watson (1951); Ghozali (2018)", ['dw', 'ghozali']],
+    ["Pemeriksaan outlier", "Residual terstandar (ZRESID)", "Dianggap outlier bila |ZRESID| > 3", "Ghozali (2018)", ['ghozali']]],
+  reg: [["Regresi linear (OLS)", "Ŷ = a + b₁X₁ + … + b_kX_k; t = b / SE(b); F = (R² / k) / [(1 − R²) / (n − k − 1)]", "Berpengaruh bila Sig. t < α; berpengaruh simultan bila Sig. F < α", "Gujarati & Porter (2009); Ghozali (2018)", ['gujarati', 'ghozali']]],
+  kor: [["Korelasi Pearson dan Spearman", "Pearson: rumus product moment; Spearman: korelasi Pearson atas peringkat data", "Signifikan bila Sig. < 0,05; kekuatan 0,00–0,199 sangat lemah sampai 0,80–1,00 sangat kuat", "Sugiyono (2019)", ['sugiyono']]],
+  mra: [["Moderated Regression Analysis (MRA)", "Y = a + b₁X + b₂Z + b₃(X × Z) + e", "Moderasi terbukti bila koefisien interaksi b₃ signifikan", "Baron & Kenny (1986); Ghozali (2018)", ['bk', 'ghozali']]],
+  med: [["Analisis jalur dan uji Sobel", "Pengaruh tidak langsung = a × b; z = ab / √(b²SE_a² + a²SE_b²)", "Mediasi signifikan bila |z| > 1,96 (Sig. < 0,05)", "Sobel (1982); Baron & Kenny (1986)", ['sobel', 'bk']]],
+  pls: [["SEM-PLS", "Algoritma PLS (path weighting, Mode A); bootstrapping untuk uji signifikansi; SRMR model saturated; Q² blindfolding (D = 7)", "Loading ≥ 0,70; AVE ≥ 0,50; CR ≥ 0,70; HTMT < 0,90; jalur signifikan bila P < 0,05 (t > 1,96); SRMR < 0,08; Q² > 0", "Hair et al. (2022); Henseler et al. (2015); Henseler et al. (2016)", ['hairpls', 'htmt', 'hhr']]],
+  panel: [["Regresi data panel", "Common Effect (pooled OLS), Fixed Effect (within/LSDV), Random Effect (GLS Swamy-Arora); uji Chow, Hausman, Lagrange Multiplier", "Chow Sig. < 0,05 → FEM; Hausman Sig. < 0,05 → FEM, selainnya REM; LM Sig. < 0,05 → REM", "Baltagi (2021); Widarjono (2018)", ['baltagi', 'widarjono']]],
+  logit: [["Regresi logistik biner", "ln[p / (1 − p)] = a + Σb_iX_i, diestimasi dengan maximum likelihood; uji Wald untuk tiap koefisien", "Berpengaruh bila Sig. Wald < 0,05; Exp(B) = rasio odds", "Hosmer et al. (2013); Ghozali (2018)", ['hosmer', 'ghozali']]],
+  beda: [["Uji beda", "t berpasangan, t sampel bebas (didahului uji Levene), ANOVA satu arah; alternatif nonparametrik Wilcoxon, Mann-Whitney, Kruskal-Wallis", "Terdapat perbedaan bila Sig. < 0,05", "Field (2018)", ['field']]],
+  chi: [["Chi-square", "χ² = Σ(O − E)² / E; df = (baris − 1)(kolom − 1)", "Ada hubungan bila Sig. < 0,05; sel dengan frekuensi harapan < 5 sebaiknya tidak lebih dari 20%", "Field (2018)", ['field']]],
+  kw: [["Frekuensi kata", "Penghitungan kemunculan kata dan frasa dua kata setelah kata umum disaring", "Petunjuk awal tema, bukan kesimpulan", "Miles et al. (2014)", ['mhs']]],
+  kwic: [["Kata kunci dalam konteks (KWIC)", "Setiap kemunculan kata kunci ditampilkan bersama sejumlah kata di kiri dan kanannya", "Dibaca untuk memahami makna penggunaan kata", "Miles et al. (2014)", ['mhs']]],
+  code: [["Koding dan matriks triangulasi", "Kalimat yang memuat kata kunci ditandai dengan kode; disusun matriks kode × sumber", "Kode yang muncul pada dua sumber atau lebih dianggap terkonfirmasi lintas sumber", "Miles et al. (2014); Braun & Clarke (2006); Lincoln & Guba (1985)", ['mhs', 'bc', 'lg']]]
+};
+function noteKeys(s) {
+  if (s === 'desk') return [MODE === 'pri' ? 'desk_pri' : 'desk_sek'];
+  if (s === 'vr') return $('#vrEfa').checked ? ['vr', 'efa'] : ['vr'];
+  if (s === 'inf') return $$('#mList input:checked').map(i => i.value);
+  return [s];
+}
+function notesRep(keys) {
+  const ks = [...new Set(keys)].filter(k => NOTE[k]), rows = ks.flatMap(k => NOTE[k]), refs = [...new Set(rows.flatMap(r => r[4]))].map(k => REFS[k]).sort();
+  return { note: true, collapse: true, keys: ks, name: 'Catatan Metode', title: 'Catatan metode dan rujukan perhitungan', wide: true, blocks: [
+    { head: ['Analisis', 'Rumus atau prosedur', 'Kriteria keputusan', 'Rujukan'], rows: rows.map(r => r.slice(0, 4)) },
+    { cap: 'Daftar rujukan', head: ['No', 'Rujukan'], rows: refs.map((r, i) => [i + 1, r]), dec: 0 },
+    { p: 'Kriteria di atas adalah yang lazim dipakai. Ikuti kriteria yang ditetapkan pembimbing atau pedoman program studi bila berbeda.' }] };
+}
+const withNotes = (rep, keys) => [...rep.filter(r => !r.note), notesRep(keys)];
+const allNotes = reps => withNotes(reps.filter(r => !r.note), reps.filter(r => r.note).flatMap(r => r.keys));
 const QRUN = { kw: doKW, kwic: doKWIC, code: doCode };
 const RUN = { msi: doMSI, vr: doVR, stas: doStas, asm: doASM, desk: doDesk, inf: doInf };
 const QNAME = { kw: 'Frekuensi_Kata', kwic: 'KWIC', code: 'Koding_Triangulasi' };
@@ -1876,7 +2026,7 @@ $$('.run').forEach(b => b.onclick = () => {
   msg.textContent = 'Memproses…'; b.disabled = true;
   setTimeout(() => {
     try {
-      REPS[s] = RUN[s](); st.querySelector('.out').innerHTML = renderReport(REPS[s]);
+      REPS[s] = withNotes(RUN[s](), noteKeys(s)); st.querySelector('.out').innerHTML = renderReport(REPS[s]);
       st.querySelector('.dl1').hidden = false; msg.textContent = 'Selesai.';
       if (s === 'msi') ['asm', 'inf'].forEach(k => { if (REPS[k]) { delete REPS[k]; const o = $('#s-' + k); o.querySelector('.out').innerHTML = ''; o.querySelector('.dl1').hidden = true; o.querySelector('.msg').textContent = 'Data berubah ke interval; proses ulang tahap ini.'; } });
     } catch (e) { msg.textContent = e.message; delete REPS[s]; st.querySelector('.out').innerHTML = ''; st.querySelector('.dl1').hidden = true; }
@@ -1885,25 +2035,36 @@ $$('.run').forEach(b => b.onclick = () => {
 });
 $('#useInt').onchange = () => ['asm', 'inf'].forEach(k => { if (REPS[k]) $('#s-' + k + ' .msg').textContent = 'Pilihan data berubah; proses ulang tahap ini.'; });
 $$('.dl1').forEach(b => b.onclick = () => { const s = b.dataset.dl; REPS[s] && saveReport(REPS[s], `SiMETRIS_${RNAME[s]}_${D.fname}_${today()}.xlsx`, $('#s-' + s + ' .msg')); });
-$('#dlAll').onclick = () => { const all = STEPS[MODE].flatMap(s => REPS[s] || []); if (all.length) saveReport(all, `SiMETRIS_Hasil_Lengkap_${D.fname}_${today()}.xlsx`, $('#finMsg')); };
+$('#dlAll').onclick = () => { const all = allNotes(STEPS[MODE].flatMap(s => REPS[s] || [])); if (all.length) saveReport(all, `SiMETRIS_Hasil_Lengkap_${D.fname}_${today()}.xlsx`, $('#finMsg')); };
 $$('.qrun').forEach(b => b.onclick = () => {
   if (!Q) return; const s = b.dataset.run, st = $('#s-' + s), msg = st.querySelector('.msg'); msg.textContent = 'Memproses…'; b.disabled = true;
-  setTimeout(() => { try { QREPS[s] = QRUN[s](); st.querySelector('.out').innerHTML = renderReport(QREPS[s]); st.querySelector('.qdl1').hidden = false; msg.textContent = 'Selesai.'; } catch (e) { msg.textContent = e.message; delete QREPS[s]; st.querySelector('.out').innerHTML = ''; st.querySelector('.qdl1').hidden = true; } b.disabled = false; qRail(); }, 30);
+  setTimeout(() => { try { QREPS[s] = withNotes(QRUN[s](), [s]); st.querySelector('.out').innerHTML = renderReport(QREPS[s]); st.querySelector('.qdl1').hidden = false; msg.textContent = 'Selesai.'; } catch (e) { msg.textContent = e.message; delete QREPS[s]; st.querySelector('.out').innerHTML = ''; st.querySelector('.qdl1').hidden = true; } b.disabled = false; qRail(); }, 30);
 });
+$$('.dw').forEach(b => b.onclick = () => { const s = b.dataset.dw, q = b.dataset.q, rep = (q ? QREPS : REPS)[s]; rep && saveDocx(rep, `SiMETRIS_${(q ? QNAME : RNAME)[s]}_${today()}.docx`, $('#s-' + s + ' .msg'), `Hasil analisis: ${SNAME[s]}`); });
+$('#dlAllW').onclick = () => { const all = allNotes(STEPS[MODE].flatMap(s => REPS[s] || [])); if (all.length) saveDocx(all, `SiMETRIS_Hasil_Lengkap_${D.fname}_${today()}.docx`, $('#finMsg'), `Hasil analisis statistik (${MODE === 'pri' ? 'data primer' : 'data sekunder'})`); };
+$('#qdlAllW').onclick = () => { const all = allNotes(QSTEPS.flatMap(s => QREPS[s] || [])); if (all.length) saveDocx(all, `SiMETRIS_Analisis_Kualitatif_${today()}.docx`, $('#qfinMsg'), 'Hasil analisis data kualitatif'); };
 $$('.qdl1').forEach(b => b.onclick = () => { const s = b.dataset.dl; QREPS[s] && saveReport(QREPS[s], `SiMETRIS_${QNAME[s]}_${today()}.xlsx`, $('#s-' + s + ' .msg')); });
-$('#qdlAll').onclick = () => { const all = QSTEPS.flatMap(s => QREPS[s] || []); if (all.length) saveReport(all, `SiMETRIS_Analisis_Kualitatif_${today()}.xlsx`, $('#qfinMsg')); };
+$('#qdlAll').onclick = () => { const all = allNotes(QSTEPS.flatMap(s => QREPS[s] || [])); if (all.length) saveReport(all, `SiMETRIS_Analisis_Kualitatif_${today()}.xlsx`, $('#qfinMsg')); };
 qReset();
 
 // ---------- templat ----------
-$('#tpl').onclick = () => {
+function sampleData(mode) {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  if (MODE === 'pri') {
-    const head = ['No', ...[1, 2, 3, 4].map(i => `X1.${i}`), ...[1, 2, 3, 4].map(i => `X2.${i}`), ...[1, 2, 3, 4].map(i => `Y.${i}`)], rows = [];
+  if (mode === 'pri') { const head = ['No', ...[1, 2, 3, 4].map(i => `X1.${i}`), ...[1, 2, 3, 4].map(i => `X2.${i}`), ...[1, 2, 3, 4].map(i => `Y.${i}`)], rows = [];
     for (let r = 1; r <= 40; r++) { const a = rnd() * 2.5 + 2, b = rnd() * 2.5 + 2, c = 0.5 * a + 0.4 * b + rnd() * 1.2 - 0.3, L = base => Math.max(1, Math.min(5, Math.round(base + (rnd() - 0.5) * 1.6))); rows.push([r, ...[0, 0, 0, 0].map(() => L(a)), ...[0, 0, 0, 0].map(() => L(b)), ...[0, 0, 0, 0].map(() => L(c))]); }
+    return { head, rows }; }
+  const head = ['Kode', 'Tahun', 'Kelompok', 'ROA', 'DER', 'CR', 'PBV'], rows = [], firms = ['AAAA', 'BBBB', 'CCCC', 'DDDD', 'EEEE', 'FFFF'];
+  firms.forEach((f, i) => { for (let t = 2020; t <= 2024; t++) { const roa = +(rnd() * 12 + 1).toFixed(2), der = +(rnd() * 2 + 0.3).toFixed(3), cr = +(rnd() * 2.5 + 0.8).toFixed(3); rows.push([f, t, i < 3 ? 'Syariah' : 'Konvensional', roa, der, cr, +(0.15 * roa - 0.6 * der + 0.2 * cr + rnd() * 1.5 + 0.8).toFixed(3)]); } });
+  return { head, rows };
+}
+const aoaFile = (aoa, name, dec = ',') => new File([aoa.map(r => r.map(v => v == null ? '' : typeof v === 'number' ? (dec === ',' ? String(v).replace('.', ',') : String(v)) : '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\n')], name, { type: 'text/csv' });
+function tryExample(mode) { showMod('stat'); setMode(mode); const { head, rows } = sampleData(mode); decPref = 'auto'; lastFile = aoaFile([head, ...rows], mode === 'pri' ? 'Contoh_data_primer.csv' : 'Contoh_data_sekunder.csv'); loadFile(lastFile); $('#s-up').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+$('#tpl').onclick = () => {
+  if (MODE === 'pri') {
+    const { head, rows } = sampleData('pri');
     saveReport([{ name: 'Data', blocks: [{ head, rows, dec: 0 }] }, { name: 'Petunjuk', blocks: [{ h: 'Petunjuk templat data primer' }, ...['Data contoh pada sheet Data hanya ilustrasi. Ganti dengan data Anda.', 'Baris 1 berisi nama kolom; mulai baris 2, satu baris untuk satu responden.', 'Nama butir memakai pola Variabel.nomor, misalnya X1.1, X1.2, X2.1, Y.1. Butir berawalan sama dikelompokkan menjadi satu variabel.', 'Kolom identitas (No, Nama, Usia, Jenis kelamin) boleh ada dan tidak ikut dianalisis.', 'Biarkan sel kosong bila responden tidak menjawab.'].map(t => ({ p: t, plain: true }))] }], 'Templat_SiMETRIS_Data_Primer.xlsx', $('#fname'));
   } else {
-    const head = ['Kode', 'Tahun', 'Kelompok', 'ROA', 'DER', 'CR', 'PBV'], rows = [], firms = ['AAAA', 'BBBB', 'CCCC', 'DDDD', 'EEEE', 'FFFF'];
-    firms.forEach((f, i) => { for (let t = 2020; t <= 2024; t++) { const roa = +(rnd() * 12 + 1).toFixed(2), der = +(rnd() * 2 + 0.3).toFixed(3), cr = +(rnd() * 2.5 + 0.8).toFixed(3); rows.push([f, t, i < 3 ? 'Syariah' : 'Konvensional', roa, der, cr, +(0.15 * roa - 0.6 * der + 0.2 * cr + rnd() * 1.5 + 0.8).toFixed(3)]); } });
+    const { head, rows } = sampleData('sek');
     saveReport([{ name: 'Data', blocks: [{ head, rows, dec: [0, 0, 0, 2, 3, 3, 3] }] }, { name: 'Petunjuk', blocks: [{ h: 'Petunjuk templat data sekunder' }, ...['Data contoh pada sheet Data hanya ilustrasi. Ganti dengan data Anda.', 'Satu baris untuk satu pengamatan, misalnya satu perusahaan pada satu tahun (data panel) atau satu periode (runtut waktu).', 'Kolom Kode, Perusahaan, Tahun, Periode, dan Kelompok tidak ikut dihitung sebagai variabel.', 'Kolom Kelompok dipakai untuk uji beda dua kelompok (misalnya Syariah dan Konvensional).', 'Rasio boleh ditulis dalam persen atau desimal, asalkan konsisten dalam satu kolom.'].map(t => ({ p: t, plain: true }))] }], 'Templat_SiMETRIS_Data_Sekunder.xlsx', $('#fname'));
   }
 };
@@ -2254,12 +2415,13 @@ function renderMet() {
   $('#secNav').innerHTML = secs.map((s, i) => `<a href="#sec-${s.id}" data-s="${s.id}"><span>${i + 1}</span>${esc(s.title)}</a>`).join('');
   $$('#secNav a').forEach(a => a.onclick = e => { e.preventDefault(); $('#sec-' + a.dataset.s).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('#mout').innerHTML = secs.map((s, i) => `<article class="mcard" id="sec-${s.id}"><header><h3><span>${i + 1}</span>${esc(s.title)}</h3><div class="row">
-    <button class="btn gh sm" data-act="copy" data-s="${s.id}">Salin</button><button class="btn gh sm" data-act="xl" data-s="${s.id}">Unduh</button>${s.id === 'kues' && prim0() ? `<button class="btn gh sm" data-act="tpl" data-s="kues">Templat data</button>` : ''}
+    <button class="btn gh sm" data-act="copy" data-s="${s.id}">Salin</button><button class="btn gh sm" data-act="xl" data-s="${s.id}">Excel</button><button class="btn gh sm" data-act="docx" data-s="${s.id}">Word</button>${s.id === 'kues' && prim0() ? `<button class="btn gh sm" data-act="tpl" data-s="kues">Templat data</button>` : ''}
 </div></header>
     <div class="res">${renderReport([s]).replace(/^<h2>.*?<\/h2>/, '')}</div></article>`).join('');
   $$('#mout [data-act]').forEach(el => el.addEventListener('click', async () => {
     const s = el.dataset.s, sec = metSections().filter(x => x.id === s);
     if (el.dataset.act === 'tpl') { const rows = sec[0].blocks.find(b => b.head)?.rows || []; return saveReport([{ name: 'Data', blocks: [{ head: ['No', ...rows.map(r => r[0])], rows: [] }] }, { name: 'Kuesioner', wide: true, blocks: [{ head: ['Kode butir', 'Pernyataan', 'STS (1)', 'TS (2)', 'N (3)', 'S (4)', 'SS (5)'], rows: rows.map(r => [r[0], r[4], '', '', '', '', '']) }] }], `Templat_Data_Kuesioner_${today()}.xlsx`, $('#pMsg')); }
+    if (el.dataset.act === 'docx') return saveDocx(sec, `SiMETRIS_${sec[0].name.replace(/\s+/g, '_')}_${today()}.docx`, $('#pMsg'), MR.judul);
     if (el.dataset.act === 'xl') return saveReport(sec, `SiMETRIS_${sec[0].name.replace(/\s+/g, '_')}_${today()}.xlsx`, $('#pMsg'));
     try { await navigator.clipboard.writeText(repText(sec)); $('#pMsg').textContent = `Bagian "${sec[0].title}" tersalin.`; } catch (e) { $('#pMsg').textContent = 'Browser menolak penyalinan otomatis.'; }
   }));
@@ -2267,6 +2429,58 @@ function renderMet() {
 function repText(rep) { return rep.map(sh => sh.blocks.map(b => b.p ? b.p.replace(/<br>/g, '\n').replace(/<[^>]+>/g, '') : b.head ? `\n${b.cap || ''}\n` + b.rows.map(r => r.join(' | ')).join('\n') : b.h || '').join('\n')).join('\n\n'); }
 $('#cpy').onclick = async () => { if (!MR) return; try { await navigator.clipboard.writeText(repText(metReport())); $('#cpy').textContent = 'Tersalin'; } catch (e) { $('#cpy').textContent = 'Gagal menyalin'; } setTimeout(() => $('#cpy').textContent = 'Salin semua', 2000); };
 $('#mdl').onclick = () => MR && saveReport(metReport(), `SiMETRIS_Kerangka_Proposal_${today()}.xlsx`, $('#sMsg'));
+$('#mdw').onclick = () => MR && saveDocx(metReport(), `SiMETRIS_Kerangka_Proposal_${today()}.docx`, $('#sMsg'), `Kerangka proposal: ${MR.judul}`);
+
+// ---------- proyek: simpan & buka ----------
+const QDEMO = [{ name: 'Informan 1 – Pemilik usaha', text: 'Peneliti: Bagaimana strategi promosi yang Bapak lakukan selama ini? Informan: Kami banyak melakukan promosi lewat media sosial, terutama Instagram dan WhatsApp. Setiap hari kami unggah foto motif batik terbaru. Kendala kami ada di kemampuan membuat konten yang menarik dan waktu yang terbatas. Upaya kami, anak saya yang lebih paham media sosial ikut membantu mengelola akun.' },
+  { name: 'Informan 2 – Karyawan pemasaran', text: 'Peneliti: Apa kendala dalam pemasaran digital? Informan: Kendala utama biaya iklan berbayar yang cukup mahal dan persaingan harga di marketplace. Kami pernah ikut pelatihan pemasaran digital dari dinas, itu sangat membantu. Sekarang promosi juga lewat marketplace dan siaran langsung.' },
+  { name: 'Informan 3 – Pelanggan', text: 'Saya tahu produk batik ini dari Instagram. Fotonya menarik dan admin cepat membalas pesan. Kadang stok motif yang saya mau sudah habis, jadi harus menunggu. Promosi diskon di marketplace membuat saya membeli lagi.' }];
+function getProject() {
+  const metIn = { rt: RT, jdata: $('#jdata').value, jenjang: $('#jenjang').value, judul: $('#judul').value, objek: $('#objek').value, popN: $('#popN').value, vars: $$('.vr').map(r => ({ nama: r.querySelector('.vn').value, peran: r.querySelector('.vp').value })), vbox: !$('#vbox').hidden, pick: $$('#secPick input:checked').map(i => i.value) };
+  return { app: 'SiMETRIS', versi: 1, disimpan: new Date().toISOString(), modul: $('#p-met').hidden ? 'stat' : 'met',
+    stat: D ? { mode: MODE, aoa: D.aoa, dec: D.dec, fname: D.fname, rev: [...(D.rev || [])] } : { mode: MODE },
+    kual: Q ? Q.docs : null, met: metIn, mr: MR ? { ...MR, vars: MR.vars.map(({ kb, ...v }) => v) } : null };
+}
+$('#pSave').onclick = () => { const p = getProject(), nm = (p.met.judul || p.stat.fname || 'proyek').replace(/[^\w\s-]/g, '').trim().slice(0, 50).replace(/\s+/g, '_') || 'proyek';
+  download(new Blob([JSON.stringify(p)], { type: 'application/json' }), `SiMETRIS_${nm}_${today()}.simetris`, $('#pMsg2'));
+  store.set('simetris_last', JSON.stringify(p).length < 3e6 ? JSON.stringify(p) : ''); };
+async function openProject(p) {
+  if (!p || p.app !== 'SiMETRIS') throw new Error('File ini bukan file proyek SiMETRIS.');
+  setMode(p.stat?.mode === 'sek' ? 'sek' : 'pri');
+  if (p.stat?.aoa) { decPref = 'auto'; lastFile = aoaFile(p.stat.aoa, (p.stat.fname || 'data') + '.csv', p.stat.dec || ','); await loadFile(lastFile);
+    if (p.stat.rev?.length && D) { p.stat.rev.forEach(h => { D.rev.add(h); const i = $$('#revCols input').find(x => x.value === h); if (i) i.checked = true; }); applyRev(); } }
+  Q = null; $('#qinfo').innerHTML = ''; if (p.kual?.length) setDocs(p.kual); else qReset();
+  const m = p.met || {};
+  if (m.rt) { RT = null; $('#r-' + m.rt).click(); }
+  $('#judul').value = m.judul || ''; $('#jenjang').value = m.jenjang || 'D3';
+  if (m.rt === 'kuan' && m.jdata) $$('#jdSeg button').forEach(b => { if (b.dataset.v === m.jdata) b.click(); });
+  if (m.vbox && m.vars?.length) { $('#vlist').innerHTML = m.vars.map(vRow).join(''); bindRows(); $('#objek').value = m.objek || ''; $('#popN').value = m.popN || ''; $('#vbox').hidden = false; renderSecPick(); if (m.pick) $$('#secPick input').forEach(i => i.checked = m.pick.includes(i.value)); }
+  if (p.mr) { MR = { ...p.mr, vars: p.mr.vars.map(v => ({ ...v, kb: KB.match(v.nama) })) }; renderMet(); $('#mres').hidden = false; } else { MR = null; $('#mres').hidden = true; }
+  showMod(p.modul === 'met' ? 'met' : 'stat');
+  $('#pMsg2').textContent = `Proyek dibuka (disimpan ${p.disimpan ? new Date(p.disimpan).toLocaleString('id-ID') : ''}). Hasil uji statistik perlu diproses ulang dengan menekan tombol tiap tahap.`;
+}
+$('#pOpen').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { await openProject(JSON.parse(await f.text())); } catch (err) { $('#pMsg2').textContent = err.message.startsWith('File') ? err.message : 'File proyek tidak dapat dibaca.'; } e.target.value = ''; };
+
+// ---------- panduan ----------
+const GUIDE = [
+  { title: 'Tentang SiMETRIS', blocks: [{ p: 'SiMETRIS (Sistem Metodologi Riset dan Statistika Terintegrasi) membantu mahasiswa D3 sampai S1/D4 menyusun kerangka proposal penelitian dan mengolah data penelitian. Seluruh perhitungan berjalan di perangkat pengguna; data tidak dikirim ke server. Hasilnya adalah usulan dan gambaran awal yang perlu ditimbang bersama pembimbing.' },
+    { head: ['Modul', 'Kegunaan'], rows: [['Metodologi Penelitian', 'Menguraikan judul menjadi kerangka proposal penelitian kuantitatif (data primer atau sekunder) maupun kualitatif, lengkap dengan bagan alur pikir dan daftar artikel jurnal yang dapat ditelusuri.'], ['Statistika', 'Mengolah data penelitian kuantitatif tahap demi tahap, dari uji instrumen hingga statistik inferensial, dengan hasil Excel atau Word.'], ['Alat bantu analisis kualitatif', 'Ada di tab Penelitian kualitatif pada modul Metodologi: frekuensi kata, kata kunci dalam konteks, dan koding dengan matriks triangulasi.']] }] },
+  { title: 'Metodologi Penelitian', blocks: [{ head: ['Langkah', 'Keterangan'], rows: [['1. Pilih jenis penelitian', 'Penelitian kuantitatif atau penelitian kualitatif. Untuk kuantitatif, pilih juga jenis data: primer (kuesioner) atau sekunder (laporan keuangan, publikasi OJK, BI, BPS, BEI).'], ['2. Isi judul dan jenjang', 'Gunakan judul yang telah disetujui pembimbing, lalu klik Uraikan judul.'], ['3. Periksa variabel atau fokus', 'Perbaiki nama dan peran variabel (X, Y, M, Z) bila uraian otomatis kurang tepat. Isi objek penelitian dan, bila ada, jumlah populasi untuk perhitungan sampel.'], ['4. Pilih bagian dan susun', 'Centang bagian yang dibutuhkan lalu klik Susun kerangka. Setiap bagian tampil dalam kotak tersendiri yang dapat disalin atau diunduh (Excel atau Word).'], ['5. Telaah dan kembangkan', 'Baca artikel pada tabel penelitian terdahulu, telaah persamaan dan perbedaannya, lalu kembangkan kisi-kisi menjadi naskah sendiri.']] }] },
+  { title: 'Statistika: format data', blocks: [{ head: ['Jenis data', 'Format file', 'Ketentuan'], rows: [['Data primer', '.xlsx, .xls, atau .csv', 'Baris pertama nama kolom; satu baris untuk satu responden. Nama butir berpola X1.1, X1.2, X2.1, Y.1 agar dikelompokkan otomatis per variabel. Kolom identitas (No, Nama, Usia, Jenis kelamin) tidak ikut dianalisis.'], ['Data sekunder', '.xlsx, .xls, atau .csv', 'Satu baris untuk satu pengamatan, misalnya perusahaan-tahun. Contoh kolom: Kode, Tahun, ROA, DER, CR, PBV. Tambahkan kolom Kelompok untuk uji beda.'], ['Pemisah desimal', 'Koma atau titik', 'Dikenali otomatis dan dapat diubah setelah data diunggah.']] }] },
+  { title: 'Statistika: urutan tahapan', blocks: [{ head: ['Data primer', 'Data sekunder'], rows: [['1. Unggah data', '1. Unggah data'], ['2. Uji validitas dan reliabilitas (opsional analisis faktor)', '2. Statistik deskriptif'], ['3. Statistik deskriptif', '3. Uji stasioneritas (opsional, untuk runtut waktu panjang)'], ['4. Ubah data ordinal ke interval / MSI (opsional)', '4. Uji asumsi klasik'], ['5. Uji asumsi klasik', '5. Statistik inferensial'], ['6. Statistik inferensial', '']] }, { p: 'Setiap tahap menampilkan interpretasi singkat dan catatan metode berisi rumus, kriteria keputusan, serta rujukan bukunya. Hasil dapat diunduh per tahap atau seluruhnya dalam Excel maupun Word.' }] },
+  { title: 'Alat bantu analisis kualitatif', blocks: [{ head: ['Jenis sumber', 'Format yang dapat dibaca'], rows: [['Transkrip wawancara, catatan lapangan', '.txt, .docx, .md, atau tempel teks langsung'], ['Dokumen, berita, surat kabar digital', '.pdf (teks dapat diseleksi), .docx, .txt, .html'], ['Hasil transkripsi rekaman', '.txt, .docx, .srt, .vtt'], ['Jawaban terbuka kuesioner, kliping', '.xlsx atau .csv (setiap baris satu sumber)']] }, { p: 'Rekaman suara atau video perlu ditranskrip terlebih dahulu. Hasil frekuensi kata, KWIC, dan koding hanya membantu penelusuran; makna dan tema tetap ditetapkan peneliti.' }] },
+  { title: 'Simpan dan buka proyek', blocks: [{ p: 'Klik Simpan proyek untuk menyimpan data yang diunggah, transkrip kualitatif, isian judul dan variabel, serta kerangka proposal ke satu file berakhiran .simetris. Buka kembali file itu melalui Buka proyek di perangkat mana pun. Hasil uji statistik tidak ikut disimpan; tekan kembali tombol proses pada setiap tahap setelah proyek dibuka.' }] },
+  { title: 'Catatan penting', blocks: [{ p: 'Kerangka dan rekomendasi SiMETRIS adalah usulan awal, bukan patokan. Konfirmasikan hasil olah statistik dengan alat analisis yang lazim (SPSS, EViews, SmartPLS, JASP, atau jamovi) sebelum dituangkan dalam karya ilmiah, dan ikuti ketentuan pembimbing serta pedoman program studi.' }] }];
+$('#gBody').innerHTML = renderReport(GUIDE);
+$('#gOpen').onclick = () => $('#guide').showModal();
+$('#gClose').onclick = () => $('#guide').close();
+$('#guide').addEventListener('click', e => { if (e.target === $('#guide')) $('#guide').close(); });
+$('#gDoc').onclick = () => saveDocx(GUIDE, 'Panduan_SiMETRIS.docx', null, 'Panduan Penggunaan SiMETRIS');
+$$('[data-try]').forEach(b => b.onclick = () => { const t = b.dataset.try; $('#guide').close();
+  if (t === 'pri' || t === 'sek') return tryExample(t);
+  showMod('met');
+  if (t === 'kual') { $('#r-kual').click(); setDocs(QDEMO.map(d => ({ ...d }))); $('#qaBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  $('#r-kuan').click(); $('#judul').value = 'Pengaruh Literasi Keuangan dan Financial Technology terhadap Kinerja UMKM di Kota Tasikmalaya'; $$('#jdSeg button').forEach(x => { if (x.dataset.v === 'primer') x.click(); }); $('#urai').click(); });
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#judul,#jenjang,#objek,#popN').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

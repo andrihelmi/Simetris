@@ -1509,8 +1509,7 @@ function doVR() {
     { name: 'Reliabilitas', title: 'Uji reliabilitas', blocks: [
       { p: `Instrumen reliabel bila Cronbach's Alpha ≥ ${fmt(cut, 2)}.` },
       { head: ['Variabel', 'Jumlah butir', 'n', "Cronbach's Alpha", 'Batas', 'Keterangan'], rows: rRows, dec: [0, 0, 0, 3, 2, 0] },
-      { p: nr.length ? `Variabel belum reliabel: <b>${nr.map(esc).join(', ')}</b>. Lihat kolom "Cronbach's Alpha jika butir dihapus" untuk menemukan butir yang melemahkan.` : 'Seluruh variabel reliabel.' },
-      ...itemBlocks] },
+      { p: nr.length ? `Variabel belum reliabel: <b>${nr.map(esc).join(', ')}</b>. Periksa butir yang tidak valid atau memiliki korelasi rendah dengan skor total, lalu pertimbangkan untuk menghapus atau memperbaikinya bersama pembimbing.` : 'Seluruh variabel reliabel.' }] },
     ...extra,
   ];
 }
